@@ -17,6 +17,16 @@ A payout cannot be released until the group's approval threshold is met. The sma
 
 Contribution frequency is informational: it is used to display an estimated schedule, but the contract does not enforce payment dates. See [docs/security.md](docs/security.md) for limitations, including public data, lost-key risk and groups whose members collude.
 
+## Why does this need a blockchain?
+
+A stokvel depends on members trusting that contributions, group rules and payout decisions are recorded fairly. A shared, public blockchain lets members verify those records independently instead of relying on one administrator's private ledger. The contracts enforce the agreed membership and payout-approval rules, and the administrator cannot bypass the approval threshold or withdraw group funds. This provides transparency and accountability, at the cost of public transaction data, network fees and transactions that cannot simply be edited or undone.
+
+## Team and demo
+
+- **Team:** Tokenizers
+- **Deployed project:** TBD
+- **Demo video:** TBD
+
 ## Architecture
 
 ```text
@@ -98,13 +108,27 @@ Fuji is a public test network. Use only a **throwaway testnet key** with no real
 
 4. In the app, select **Avalanche Fuji** in **Wallet & Network** and connect a Fuji wallet. Each member needs Fuji AVAX for gas and tZAR; claim tZAR from the app's demo-token faucet using each member's wallet.
 
-The deployment is saved to `deployments/fuji.json`. Contract addresses are also available in **Wallet & Network**. Transactions can be checked on [Snowtrace Fuji](https://testnet.snowtrace.io). To use a different RPC or override frontend addresses, copy the relevant `VITE_*` settings from `.env.example` into `frontend/.env`. Public RPC endpoints may rate-limit history queries.
+The deployment is saved to `deployments/fuji.json`. The current deployment is on chain ID `43113`:
+
+| Contract/account | Fuji address |
+|---|---|
+| StokvelVault | [`0x254D1bB0aD53595EFDe94ee48F0662BC48B6de2a`](https://testnet.snowtrace.io/address/0x254D1bB0aD53595EFDe94ee48F0662BC48B6de2a) |
+| DemoToken (tZAR) | [`0x2C762A74e9c55a59E76FAA23C812c4eE9d86556e`](https://testnet.snowtrace.io/address/0x2C762A74e9c55a59E76FAA23C812c4eE9d86556e) |
+| Deployer (not a contract) | `0x0C49B16C5CB3E0367c724a0c64080fE699dEA458` |
+
+Verified Fuji transactions:
+
+- [`0x4bd5dedf693d715a423528e7e58710a23911a676c6a364b2f6715f8284953f53`](https://testnet.snowtrace.io/tx/0x4bd5dedf693d715a423528e7e58710a23911a676c6a364b2f6715f8284953f53)
+- [`0x9a3cd543e53dd935bff1dd2f27c69be04ac5bc505038bf2a4a4060c99866da37`](https://testnet.snowtrace.io/tx/0x9a3cd543e53dd935bff1dd2f27c69be04ac5bc505038bf2a4a4060c99866da37)
+
+The deployed project URL and demo video are not available yet. Contract addresses are also shown in **Wallet & Network**. To use a different RPC or override frontend addresses, copy the relevant `VITE_*` settings from `.env.example` into `frontend/.env`. Public RPC endpoints may rate-limit history queries.
 
 ## Verification
 
 - `npm test`: **34 Hardhat tests passed**, including a Solidity compile.
 - `npm run build:frontend`: production frontend build succeeded.
-- Fuji deployment and independent security audit: **not performed**.
+- Fuji contracts are deployed and their bytecode was verified on-chain.
+- Independent security audit: **not performed**.
 
 ## Repository layout
 

@@ -1,1 +1,20 @@
-{}
+{
+  "fuji": {
+    "network": "fuji",
+    "chainId": 43113,
+    "deployer": "0x0C49B16C5CB3E0367c724a0c64080fE699dEA458",
+    "tokenAddress": "0x2C762A74e9c55a59E76FAA23C812c4eE9d86556e",
+    "vaultAddress": "0x254D1bB0aD53595EFDe94ee48F0662BC48B6de2a",
+    "deployBlock": 61768754,
+    "deployedAt": "2026-11-28T14:42:51.937Z"
+  },
+  "localhost": {
+    "network": "localhost",
+    "chainId": 31337,
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "tokenAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "vaultAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "deployBlock": 2,
+    "deployedAt": "2026-11-28T13:18:58.332Z"
+  }
+}
