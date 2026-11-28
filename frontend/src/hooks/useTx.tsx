@@ -49,7 +49,13 @@ export function TxProvider({ children }: { children: ReactNode }) {
         // Simulating first surfaces the contract's own revert reason (e.g. ApprovalThresholdNotMet) before any gas is spent.
         const { request } = await publicClient.simulateContract({ ...(call as any), account });
         const walletClient = createWalletClient({ account, chain: net.chain, transport: custom(provider) });
-        const hash = await walletClient.writeContract(request as any);
+        const writeRequest = networkKey === "localhost"
+          ? {
+              ...request,
+              nonce: await publicClient.getTransactionCount({ address: account, blockTag: "pending" }),
+            }
+          : request;
+        const hash = await walletClient.writeContract(writeRequest as any);
         patch(id, { status: "pending", hash });
 
         const receipt = await publicClient.waitForTransactionReceipt({ hash });
